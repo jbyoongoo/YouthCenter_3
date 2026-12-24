@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>작가방 — 드라마 제작도우미</title>
+<meta name="claude:search" content="평화마음빌리지(청년원 3.0)와 여우비마을의 작가들이 함께 쓰는 제작도우미 홈페이지 초안. 시작하는 세 걸음, 두 마을이 같이 쓰는 열다섯 걸음 공정과 엔진, 장면카드와 대본 양식 복사, 경계 체크, 자료 모듈, 폴더와 파일 이름 규칙을 한 페이지에 담았다.">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a1e);--ink:light-dark(#14211f,#e7efed);--soft:light-dark(#566664,#9fb2ae);--sea:#0f4c5c;--earth:#2b2620;--coral:#ff6b4a;--gold:#c99a5b;--foam:light-dark(#e3eef0,#123139);--sand:light-dark(#f6efe2,#221e19);--line:light-dark(#d5e2e3,#24434a);--card:light-dark(#fff,#10252a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR','Malgun Gothic',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Gowun Dodum','Noto Sans KR',sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:8px}
+.in{max-width:1240px;margin:0 auto;padding:0 18px}
+section{padding:46px 0}
+.lead{color:var(--soft);max-width:68ch;margin:0 0 18px}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--coral)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+pre,.scroll{overflow-x:auto}
+.draft{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.top>div{padding:40px 22px 34px;color:#f1f6f4}
+.top .a{background:var(--sea)}.top .b{background:var(--earth)}
+.top small{display:block;font-size:14px;opacity:.8;margin-bottom:6px}
+.top b{font-family:'Gowun Dodum',sans-serif;font-size:clamp(22px,3.4vw,34px);font-weight:400}
+.ttl{background:var(--bg);padding:26px 0 0}
+.ttl h1{font-size:clamp(34px,5.2vw,52px)}
+.ttl p{color:var(--soft);max-width:70ch;margin:10px 0 0}
+.jump{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px}
+.jump a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:var(--foam);text-decoration:none;font-size:15px}
+</style>
+<header id="top0">
+ <div class="top" aria-label="두 마을">
+  <div class="a"><small>청년원 3.0</small><b>평화마음빌리지</b></div>
+  <div class="b"><small>리버티뉴스 다시 시작</small><b>여우비마을</b></div>
+ </div>
+ <div class="ttl"><div class="in">
+  <h1>작가방 · 제작도우미</h1>
+  <p>두 마을의 작가가 같은 공정, 같은 엔진, 같은 경계 체크로 만듭니다. 평화마음빌리지는 이야기 기부 → 장면카드 → 회차, 여우비마을은 기억 → 정거장 → 한 호. 이름만 다르고 걸음은 같습니다.</p>
+  <nav class="jump" aria-label="바로가기"><a href="#road">들어오는 길</a><a href="#start">시작하기</a><a href="#flow">15걸음</a><a href="#eng">엔진</a><a href="#upload">카드 올리기</a><a href="#forms">양식</a><a href="#chk">경계 체크</a><a href="#mods">모듈</a><a href="#files">폴더·파일</a></nav>
+ </div></div>
+</header>
+
+<style>
+.st3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:0;padding:0;list-style:none;counter-reset:s}
+.st3 li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative}
+.st3 li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--coral);color:#1b0f0b;font-weight:800;font-size:20px;margin-bottom:10px}
+.st3 b{display:block;font-size:20px;margin-bottom:4px}
+.st3 span{color:var(--soft);font-size:15px}
+.st3 .fn{margin-top:8px}
+.fn{font-family:Consolas,'D2Coding',monospace;font-size:13.5px;background:var(--sand);padding:2px 7px;border-radius:6px;overflow-wrap:anywhere;display:inline-block}
+.big{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:999px;background:var(--sea);color:#fff;text-decoration:none;font-weight:800;margin-top:18px}
+</style>
+<style>
+.blog{background:var(--sand)}
+.blog article{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px clamp(18px,4vw,44px)}
+.blog .meta{font-size:14px;color:var(--soft);margin:8px 0 18px}
+.blog h2{font-size:clamp(26px,3.6vw,34px)}
+.blog article h2{font-size:21px;margin:28px 0 8px;padding-top:14px;border-top:1px dashed var(--line);color:var(--sea)}
+:root[data-theme=dark] .blog article h2{color:#9fd3dc}
+.blog article p,.blog article li{max-width:66ch}
+.blog table{border-collapse:collapse;width:100%;font-size:15px}
+.blog th,.blog td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.blog th{background:var(--foam)}
+.blog .nx{margin:14px 0 0;text-align:right;font-size:15px}.blog .nx a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--foam);text-decoration:none}
+.blog .chain{line-height:2.2;font-size:15px}.blog .chain a{white-space:nowrap;padding:3px 8px;border-radius:8px;background:var(--foam);text-decoration:none}
+.blog ul,.blog ol{padding-left:22px}
+</style>
+<section id="road" class="blog">
+ <div class="in">
+  <article>
+   <h2 style="border:0;padding:0;margin:0;color:inherit;font-size:clamp(26px,3.6vw,34px)">작가님이 들어오는 길 — 카드 한 장으로 시작하기</h2>
+   <p class="meta">날마다 새기는 글 · 도우미 글 01 · 2026. 12. 24 · 글: 클군(도우미)</p>
+<p class="chain"><a href="#r0">초대</a> → <a href="#r1">작가방</a> → <a href="#r2">선서</a> → <a href="#r3">별명</a> → <a href="https://claude.ai/artifact/KKRXecCpcQbt5Mj4qdET3w" target="_blank" rel="noopener">카드 만들기 방</a> → <a href="#r5">쓰기</a> → <a href="#r6">저장</a> → <a href="#r7">카톡으로 보내기</a> → <a href="#r8">홈피에 올리기</a> → <a href="#r9">촌장 게시</a> → <a href="#r10">걸린 카드 · 홈피</a></p>
+<p>평화마음빌리지(청년원 3.0)와 여우비마을에 새 작가님이 오셨을 때, 처음
+문을 열고 카드 한 장을 홈피에 걸기까지 지나는 길을 순서대로 적었습니다.
+이 글 하나만 따라오시면 됩니다.</p>
+<h2 id="r0">0. 초대를 받습니다</h2>
+<p>운영진이 카톡으로 <a href="#top0"><strong>작가방</strong></a> 링크를 보내 드립니다.
+링크는 초대받은 분만 열립니다. 열리지 않으면 초대한 분께 「공유해
+주세요」라고 한마디 하시면 됩니다.</p>
+<p class="nx"><a href="#r1">다음 걸음 → 1. 작가방에 들어옵니다</a></p>
+<h2 id="r1">1. 작가방에 들어옵니다</h2>
+<p>작가방은 작가님들의 대문입니다. 맨 위에 두 마을(평화마음빌리지 ·
+여우비마을)이 나란히 있고, 그 아래 <a href="#start">「처음 오신 작가께 — 세 걸음」</a>이
+있습니다.</p>
+<p class="nx"><a href="#r2">다음 걸음 → 2. 약속에 선서합니다</a></p>
+<h2 id="r2">2. 약속에 선서합니다</h2>
+<p><a href="https://drive.google.com/drive/folders/1ab5pqk76BugpmXJeN8frdmK9zfLyG1rv" target="_blank" rel="noopener">「취지와 동의 — 미래의 작가들과의 약속」</a>을 읽습니다.</p>
+<ul>
+<li>이 드라마는 수익이나 제작 자체가 목적이 아니라, 청년원을 이 시대에
+맞게 새 길로 잇자는 뜻입니다.</li>
+<li>상업적으로 바라보거나 이용하는 것은 엄격히 금지됩니다.</li>
+<li>수익이 생기면 청년원 3.0 기금으로만 3년마다 적립하고, 쓰임은 차기
+운영위원회와 이사회가 정합니다.</li>
+<li>헌장을 날마다 새기기로 선서합니다.</li>
+</ul>
+<p>선서는 <strong>별명</strong>으로 합니다. 서명한 원본은 운영진만
+봅니다.</p>
+<p class="nx"><a href="#r3">다음 걸음 → 3. 별명을 정합니다</a></p>
+<h2 id="r3">3. 별명을 정합니다</h2>
+<p>작가 별명과 한 줄 소개를 정합니다(<a href="#start">세 걸음</a>의 둘째 칸). 실명은 어디에도 쓰지 않습니다.
+사람이 나오면 별명이나 극중 이름, 모르면 ○○○.</p>
+<p class="nx"><a href="#r4">다음 걸음 → 4. 카드 만들기 방으로 갑니다</a></p>
+<h2 id="r4">4. 카드 만들기 방으로 갑니다</h2>
+<p>작가방 「카드 올리기」 칸의 <a href="https://claude.ai/artifact/KKRXecCpcQbt5Mj4qdET3w" target="_blank" rel="noopener"><strong>카드 만들기 방 열기</strong></a>를
+누릅니다. 처음 들어가면 촌장의 카드 「새물결의 선물」이 보기로 채워져
+있습니다. 이것을 고쳐 쓰면 됩니다.</p>
+<p class="nx"><a href="#r5">다음 걸음 → 5. 카드를 씁니다</a></p>
+<h2 id="r5">5. 카드를 씁니다</h2>
+<p>왼쪽에 쓰면 오른쪽 카드가 바로 바뀝니다.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>칸</th>
+<th>쓰는 법</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>받는 분</td>
+<td>누구에게 보내는지</td>
+</tr>
+<tr class="even">
+<td>보내는 이</td>
+<td>내 별명</td>
+</tr>
+<tr class="odd">
+<td>편지</td>
+<td>한 줄씩, 빈 줄로 쉬어 가기</td>
+</tr>
+<tr class="even">
+<td>서명</td>
+<td>「평화마음빌리지 ○○ 드림」의 ○○를 내 별명으로</td>
+</tr>
+<tr class="odd">
+<td>앞면 큰 글씨·작은 글씨</td>
+<td>카드 앞면 문구</td>
+</tr>
+<tr class="even">
+<td>사진</td>
+<td>우리가 찍었거나 동의받은 사진 한 장. 얼굴이 나오면 동의 먼저. 남의
+그림(표시가 찍힌 그림)은 올리지 않습니다</td>
+</tr>
+<tr class="odd">
+<td>꾸밈</td>
+<td>눈·새벽별·달·썰매·나무</td>
+</tr>
+<tr class="even">
+<td>글씨체·음악</td>
+<td>손편지 글씨체 넷 중 하나, Greensleeves 켜고 끄기</td>
+</tr>
+</tbody>
+</table></div>
+<p class="nx"><a href="#r6">다음 걸음 → 6. 저장합니다</a></p>
+<h2 id="r6">6. 저장합니다</h2>
+<p><a href="https://claude.ai/artifact/KKRXecCpcQbt5Mj4qdET3w" target="_blank" rel="noopener"><strong>저장</strong></a>을 누르면 「저장했습니다」가 뜹니다. 저장한
+카드는 「내 카드」 탭에 모이고, 나만 고칠 수 있습니다.</p>
+<p class="nx"><a href="#r7">다음 걸음 → 7. 카톡으로 보냅니다</a></p>
+<h2 id="r7">7. 카톡으로 보냅니다</h2>
+<p><a href="https://claude.ai/artifact/KKRXecCpcQbt5Mj4qdET3w" target="_blank" rel="noopener"><strong>카톡으로 보내기</strong></a>를 누르면 앞면과 손편지가 한 장에
+담긴 그림이 저장되고, 인사말이 복사됩니다. 카톡에 그림을 올리고 인사말을
+붙여 넣으면 누구에게나 갑니다.</p>
+<p class="nx"><a href="#r8">다음 걸음 → 8. 홈피에 올립니다</a></p>
+<h2 id="r8">8. 홈피에 올립니다</h2>
+<p><a href="https://claude.ai/artifact/KKRXecCpcQbt5Mj4qdET3w" target="_blank" rel="noopener"><strong>홈피에 올리기</strong></a>를 누르고 세 가지를 확인합니다.</p>
+<ol type="1">
+<li>사진 속 얼굴 동의를 받았거나 얼굴이 없습니다</li>
+<li>실명을 쓰지 않았습니다</li>
+<li>「미래의 작가들과의 약속」에 선서했습니다</li>
+</ol>
+<p>빈 칸이 있거나 보기 글 그대로면 올라가지 않고, 어디를 채울지 알려
+줍니다. 보내면 「촌장께 보냈습니다」가 뜹니다.</p>
+<p class="nx"><a href="#r9">다음 걸음 → 9. 촌장이 확인합니다</a></p>
+<h2 id="r9">9. 촌장이 확인합니다</h2>
+<p>촌장이 「받은 카드」에서 펼쳐 보고 <strong>게시</strong> 또는
+<strong>보류</strong>를 누릅니다. 보류면 「내 카드」에 고칠 곳이 적혀
+옵니다. 고쳐서 다시 올리면 됩니다.</p>
+<p class="nx"><a href="#r10">다음 걸음 → 10. 걸립니다</a></p>
+<h2 id="r10">10. 걸립니다</h2>
+<p>게시된 카드는 카드 만들기 방 <a href="https://claude.ai/artifact/KKRXecCpcQbt5Mj4qdET3w#gallery" target="_blank" rel="noopener"><strong>걸린 카드</strong></a>에 새것부터 한
+장씩 이어 걸리고, <a href="https://claude.ai/artifact/TqftNiSCzQQo6Nu6H1MRni" target="_blank" rel="noopener">「새물결 이야기」 홈피</a> <strong>작가들의 카드 → 새로
+걸린 카드</strong>에도 함께 보입니다. 걸린 카드는 그 순간 그대로
+붙박입니다. 나중에 고치면 다시 올려야 바뀝니다.</p>
+<p class="nx"><a href="https://claude.ai/artifact/TqftNiSCzQQo6Nu6H1MRni" target="_blank" rel="noopener">홈피에서 걸린 카드 보기 →</a> · <a href="#r0">처음으로</a></p>
+<h2 id="막힐-때">막힐 때</h2>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>이럴 때</th>
+<th>이렇게</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>링크가 안 열림</td>
+<td>초대한 분께 공유 요청</td>
+</tr>
+<tr class="even">
+<td>「홈피에 올리기」가 안 됨</td>
+<td>뜬 글에 적힌 칸을 채우기</td>
+</tr>
+<tr class="odd">
+<td>홈피 「새로 걸린 카드」가 빔</td>
+<td>카드 만들기 방도 공유받았는지 확인</td>
+</tr>
+<tr class="even">
+<td>카톡에 그림이 안 붙음</td>
+<td>휴대폰 사진첩·다운로드 폴더에서 저장된 그림 찾기</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="길-한눈에">길 한눈에</h2>
+<p class="chain"><a href="#r0">초대</a> → <a href="#r1">작가방</a> → <a href="#r2">선서</a> → <a href="#r3">별명</a> → <a href="https://claude.ai/artifact/KKRXecCpcQbt5Mj4qdET3w" target="_blank" rel="noopener">카드 만들기 방</a> → <a href="#r5">쓰기</a> → <a href="#r6">저장</a> → <a href="#r7">카톡으로 보내기</a> → <a href="#r8">홈피에 올리기</a> → <a href="#r9">촌장 게시</a> → <a href="#r10">걸린 카드 · 홈피</a></p>
+
+  </article>
+ </div>
+</section>
+<section id="start">
+ <div class="in">
+  <h2>처음 오신 작가께 — 세 걸음</h2>
+  <ol class="st3">
+   <li><b>약속에 선서</b><span>「취지와 동의 — 미래의 작가들과의 약속」을 읽고 별명으로 선서합니다. 수익도 제작도 목적이 아니고, 상업적 이용은 금지, 수익은 기금으로만.</span><div><span class="fn">7_작가방/72_약정·동의서양식</span></div></li>
+   <li><b>별명 정하기</b><span>작가 별명과 한 줄 소개. 실명은 운영진만 압니다. 외국인 회원은 한글 이름 선물에서 골라도 좋습니다.</span><div><span class="fn">7_작가방/71_작가프로필</span></div></li>
+   <li><b>장면카드 한 장</b><span>기억 한 토막을 아래 양식으로. 한 장소, 한 때, 한 사람이면 충분합니다.</span><div><span class="fn">2_장면카드/21_초안</span></div></li>
+  </ol>
+  <a class="big" href="https://claude.ai/artifact/HKSKtxPRBcxkmGYd8K2iZx" target="_blank" rel="noopener">걸음판(제작 콘솔) 열기</a>
+ </div>
+</section>
+
+<style>
+.flow{background:var(--foam)}
+.lanes{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.lane{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:12px 14px}
+.lane>b{font-family:'Gowun Dodum',sans-serif;font-size:19px;font-weight:400;color:light-dark(#0f4c5c,#9fd3cf)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:14px;background:var(--foam);border-radius:999px;padding:4px 10px}
+.chips span i{font-style:normal;font-weight:800;color:var(--coral);margin-right:4px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.pair div{border-radius:14px;padding:12px 14px;font-size:15px}
+.pair .a{background:var(--sea);color:#eef7f5}.pair .b{background:var(--earth);color:#f3ead9}
+.pair b{display:block;font-size:17px}
+</style>
+<section id="flow" class="flow">
+ <div class="in">
+  <h2>15걸음 — 두 마을 같은 길</h2>
+  <p class="lead">편집 → 생산 → 마감 → 공개. 바쁜 회차는 장면작가 → 경계 → 공개만으로도 한 편입니다.</p>
+  <div class="lanes" id="lanes"></div>
+  <div class="pair">
+   <div class="a"><b>평화마음빌리지</b>한 회차 = 한 질문 · 한 장면 = 한 장소 한 때</div>
+   <div class="b"><b>여우비마을</b>한 호 = 한 정거장 = 한 걸음 · 완벽보다 꾸준히</div>
+  </div>
+ </div>
+</section>
+
+<style>
+.eg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.e{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card)}
+.e b{font-size:18px}
+.e code{font-size:12.5px;color:var(--soft);margin-left:6px}
+.e p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+</style>
+<section id="eng">
+ <div class="in">
+  <h2>엔진 — 클로드가 쓰는 모자</h2>
+  <p class="lead">이름을 부르면 그 모드로 일합니다. 여우비마을 뉴스룸의 엔진 코드를 그대로 이어 씁니다. 길을 내는 사람은 늘 작가입니다.</p>
+  <div class="eg" id="eg"></div>
+ </div>
+</section>
+
+<style>
+.up{background:linear-gradient(180deg,#fffaf0,#f6ecd9)}
+.flowu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin:0;padding:0;list-style:none;counter-reset:u}
+.flowu li{position:relative;padding:18px 16px 16px 0}
+.flowu li::before{counter-increment:u;content:counter(u);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e8628f;color:#fff;font-weight:800;margin-bottom:10px}
+.flowu li::after{content:"";position:absolute;top:39px;left:50px;right:6px;height:3px;background:#e9d6b0}
+.flowu li:last-child::after{display:none}
+.flowu b{display:block;font-size:18px}
+.flowu span{font-size:14.5px;color:#6b5a44}
+.flowu .fn{margin-top:6px}
+.upbox{margin-top:18px;background:#fffdf7;border-radius:14px;padding:16px;box-shadow:0 0 0 1px #d6b062}
+.upbox h3{font-size:20px;margin-bottom:8px}
+.upbox pre{background:#2a2622;color:#f3ecdd;border-radius:10px;padding:12px;font-size:13.5px;white-space:pre-wrap;margin:0 0 8px}
+</style>
+<section id="upload" class="up">
+ <div class="in">
+  <h2>카드 올리기 — 홈피에 걸리기까지</h2>
+  <p><a class="big" href="https://claude.ai/artifact/KKRXecCpcQbt5Mj4qdET3w" target="_blank" rel="noopener" style="background:#e8628f">카드 만들기 방 열기 — 만들고 · 저장하고 · 카톡으로 · 홈피에</a></p>
+  <p class="lead">만든 카드는 다섯 걸음을 지나 「새물결 이야기」 홈피의 <b>작가들의 카드</b>에 걸립니다. 만드는 법은 <span class="fn">SP261224_크리스마스카드_만들기trace</span>를 따라 하세요.</p>
+  <ol class="flowu">
+   <li><b>만들기</b><span>편지 → 자리 사진 → 상징 하나 → 움직임 하나 → 글씨체 비교 → 음악(낮게).</span></li>
+   <li><b>이름 짓기</b><span>새 이름, 날짜와 버전.</span><div class="fn">카드_별명_제목_YYMMDD_v01.html</div></li>
+   <li><b>제출</b><span>카드 만들기 방의 「홈피에 올리기」를 누르면 촌장께 바로 갑니다. 방 밖에서 만든 카드는 파일과 제출표를 함께 61_제출에.</span><div class="fn">카드 만들기 방 · 61171/6_작가카드/61_제출</div></li>
+   <li><b>경계 체크</b><span>촌장이 방의 「받은 카드」에서 일곱 칸 확인. 고칠 곳이 있으면 보류와 이유가 「내 카드」에 뜸.</span><div class="fn">62_확인중 · 64_보류</div></li>
+   <li><b>게시</b><span>「게시」를 누르면 방의 「걸린 카드」에 걸림. 홈피 카드판에도 한 칸, 63_게시에 사본, 변경기록에 한 줄.</span><div class="fn">63_게시 · 5_변경기록</div></li>
+  </ol>
+  <div class="upbox">
+   <h3>카드 제출표</h3>
+   <pre id="upform">작가(별명):
+카드 제목:
+만든 날:
+받는 분(예: 미래의 작가들, 14기 친구들):
+쓴 사진과 자리:
+사진 속 얼굴 동의: □ 있음  □ 얼굴 없음
+음악: □ 없음  □ 직접 만든 소리  □ 저작권 없는 곡(곡 이름: )
+만든 과정 기록(trace) 함께 올림: □
+취지와 동의(약속) 선서함: □</pre>
+   <button id="upcopy">제출표 복사</button><span class="msg" id="upmsg"></span>
+  </div>
+ </div>
+</section>
+<style>
+.forms{background:var(--sand)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.fm{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.fm h3{font-size:22px;margin-bottom:8px}
+.fm pre{background:light-dark(#14211f,#06100f);color:#e4efec;border-radius:12px;padding:14px;font-size:13.5px;line-height:1.6;margin:0 0 10px;white-space:pre-wrap}
+.fm .fn{margin-bottom:10px}
+.msg{font-size:13px;color:var(--soft);margin-left:8px}
+</style>
+<section id="forms" class="forms">
+ <div class="in">
+  <h2>양식 — 복사해서 쓰기</h2>
+  <div class="fg" id="fg"></div>
+ </div>
+</section>
+
+<style>
+.ck{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ck li{border-left:5px solid var(--coral);background:var(--card);border-radius:0 12px 12px 0;padding:10px 14px;box-shadow:0 1px 0 var(--line)}
+.ck b{display:block}
+.ck span{font-size:14.5px;color:var(--soft)}
+</style>
+<section id="chk">
+ <div class="in">
+  <h2>경계 체크 — 내보내기 전 언제나</h2>
+  <p class="lead">대본을 넘기기 전과 공개 직전, 두 번. 한 칸이라도 비면 보류.</p>
+  <ul class="ck" id="ck"></ul>
+ </div>
+</section>
+
+<style>
+.mods{background:var(--foam)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.m{background:var(--card);border-radius:14px;padding:14px 16px;border-top:6px solid var(--sea)}
+.m.y{border-top-color:var(--gold)}
+.m h3{font-size:19px;margin-bottom:4px}
+.m p{margin:0 0 8px;font-size:14px;color:var(--soft)}
+</style>
+<section id="mods" class="mods">
+ <div class="in">
+  <h2>모듈 — 처음부터 하지 말고 집어 쓰기</h2>
+  <div class="mg" id="mg"></div>
+ </div>
+</section>
+
+<style>
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}
+.fl pre{background:light-dark(#14211f,#06100f);color:#e4efec;border-radius:12px;padding:14px;font-size:13px;line-height:1.6;margin:0}
+.fl ol{margin:0;padding-left:20px}
+.fl li{margin:6px 0}
+footer{background:var(--earth);color:#e8dfcd;padding:28px 0 40px;font-size:14px}
+</style>
+<section id="files">
+ <div class="in">
+  <h2>폴더와 파일 이름</h2>
+  <div class="fl">
+   <ol>
+    <li><b>실행 파일</b>은 버전 없이 늘 같은 이름.</li>
+    <li><b>실행 파일 백업</b>은 날짜와 버전, 넘길 때 그 폴더에.</li>
+    <li><b>기록 파일</b>은 늘 새 이름 — 만든 날짜 + 새 버전. 예: <span class="fn" id="exfn"></span></li>
+    <li>지우지 않는다.</li>
+    <li>실명·서명본은 <span class="fn">73_운영진전용</span>에만.</li>
+   </ol>
+   <pre>611_청년원(수정가능)/6117_청년원드라마방/
+├─ 1_기획 · 2_장면카드 · 3_회차대본
+├─ 4_자료실 · 5_제작 · 6_공개 · 7_작가방
+├─ 61171_홈페이지방/      드라마 홈피
+│   ├─ 0_구성안  1_페이지  2_문안
+│   ├─ 3_이미지(동의된것만)  4_공개본  5_변경기록
+│   └─ 6_작가카드/ 61_제출 → 62_확인중 → 63_게시 · 64_보류
+└─ 61172_드라마제작도우미방/  ← 이 홈피
+    ├─ 0_구성안  7_도우미홈피  8_작가가이드·양식
+    ├─ 1_영상완성본 … 6_참고_리버티뉴스common
+    ├─ Liberty_USIS_Village   (여우비마을)
+    ├─ YouthCenter_3.0        (평화마음빌리지)
+    └─ collab_board · 61172_드라마제작도우미.html</pre>
+  </div>
+ </div>
+</section>
+<footer><div class="in">평화마음빌리지(청년원 3.0) · 여우비마을 — 같은 손, 같은 길. 상업적 이용 금지 · 수익은 기금으로만. 그때도 지금, 지금도 지금.</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const now=new Date(),D=String(now.getFullYear()).slice(2)+String(now.getMonth()+1).padStart(2,"0")+String(now.getDate()).padStart(2,"0");
+$("exfn").textContent=`S1E01_장면카드_별명_${D}_v01.md`;
+const LANES=[["편집",[["DIR","회차·정거장 고르기"],["DIR","제출·채택"]]],["생산",[["STO","이야기 받기"],["ARC","사실·연표 확인"],["CHR","인물·극중 이름"],["SCN","장면카드"],["SCN","회차 대본"],["REF","성찰 한 조각"]]],["마감",[["CHK","경계 체크 ①"],["VOX","목소리"],["SND","소리"],["MED","화면 편집"],["TRA","자막·번역"],["PUB","제목·썸네일·크레딧"]]],["공개",[["CHK","경계 체크 ② · 공개 · 기금"]]]];
+$("lanes").innerHTML=LANES.map(l=>`<div class="lane"><b>${l[0]}</b><div class="chips">${l[1].map(c=>`<span><i>${c[0]}</i>${c[1]}</span>`).join("")}</div></div>`).join("");
+const ENG=[["연출","DIR","회차·정거장을 고르고 엔진 순서를 정한다."],["이야기받이","STO","기부받은 이야기에서 장면이 될 대목을 고른다. 원문은 고치지 않는다."],["사관","ARC","날짜·장소·출처 확인. 사실과 추정을 나눈다."],["인물지기","CHR","실명 대신 별명·극중 이름, 인물표 관리."],["장면작가","SCN · DOC","장면카드와 대본. 여우비마을은 1인칭 현재형 기억글."],["성찰","REF","끝에 붙일 두세 문장 — 평화·마음·창발, 몽환포영."],["목소리","VOX","배역·낭독 설계, 녹음 큐시트."],["소리","SND","종·풍경·죽비·바람의 큐."],["화면","MED","컷 구성, 자료사진·필름, 이미지 프롬프트."],["자막·번역","TRA","한·영 자막, 용어 통일, NARA 표기."],["공개","PUB","제목·설명·챕터·찾기 후크·크레딧."],["경계","CHK","기억vs각색·실명·저작권·적정성·동의·취지."],["약속","GIV","선서 확인, 기금 기록 안내."],["연락","CON","찾기 글에 온 응답을 존중으로 응대·기록."],["트윈","DT","여우비마을 현상실→건물→빌리지→상남면 설계."]];
+$("eg").innerHTML=ENG.map(e=>`<div class="e"><b>${e[0]}</b><code>${e[1]}</code><p>${e[2]}</p></div>`).join("");
+const FORMS=[["장면카드","2_장면카드/21_초안",`회차: S1E__
+장면 번호:
+제목(한 줄):
+장소:
+때(연·월·시각):
+인물(별명/극중 이름):
+무슨 일이 — 한 줄:
+부딪힘/바람:
+기억에서 온 것 / 지어낸 것:
+이야기를 준 분(별명) · 동의서 확인: □
+작가(별명):`],["회차 대본","3_회차대본/S1E__",`[회차] S1E__ 제목
+[한 줄 질문]
+
+#1 장소 / 때
+(지문)
+인물A: 대사
+나레이션:
+(소리) 종 — 들어감
+
+#2 …
+
+[성찰 한 조각]
+[다음 회 예고]
+[사실·각색 표시]  [출처대장 줄]`],["여우비마을 한 호","05_공개_연재",`제목 — 그 정거장의 이름
+여우비 한 줄 —
+본문 — 한 장면의 기억 (현재형)
+자료 — 이미지/필름 한 점 + 캡션
+성찰 — 반딧불 한 조각
+잇기 — 다음 호 예고 + "기억하시나요?"
+서명 — 여우비마을 / 촌장`],["이야기 기부","4_자료실/42_회고글·인터뷰",`보낸 분(별명):
+언제 / 어디서:
+함께 있던 사람(별명):
+그때 있었던 일:
+기억나는 말 한마디:
+사진 있음 □  얼굴 나온 분 동의 □
+이 이야기를 드라마에 써도 됩니다 □
+(실명·연락처는 운영진에게만)`]];
+$("fg").innerHTML=FORMS.map((f,i)=>`<div class="fm"><h3>${f[0]}</h3><div class="fn">${f[1]}</div><pre id="f${i}">${f[2].replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</pre><button data-i="${i}">복사</button><span class="msg" id="m${i}"></span></div>`).join("");
+$("fg").addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;const i=b.dataset.i;try{await navigator.clipboard.writeText($("f"+i).textContent);$("m"+i).textContent="복사했습니다"}catch(e){$("m"+i).textContent="복사가 막혔습니다 — 길게 눌러 고르세요"}});
+document.getElementById("upcopy").addEventListener("click",async()=>{const m=document.getElementById("upmsg");try{await navigator.clipboard.writeText(document.getElementById("upform").textContent);m.textContent="복사했습니다"}catch(e){m.textContent="복사가 막혔습니다 — 길게 눌러 고르세요"}});
+const CK=[["취지와 동의","선서한 작가인가, 상업적 의도로 쓰인 곳은 없는가"],["기억과 각색","지어낸 장면을 사실처럼 쓰지 않았나"],["실명·초상","실명 없음, 얼굴 사진은 동의"],["저작권·출처","남의 필름·사진·음악은 출처대장에"],["아이가 봐도 되나","누구에게나 괜찮은 말과 화면"],["이야기 기부 동의","준 분의 동의서가 있는가"],["지금 여기","평화·마음·창발, 그때도 지금의 톤"]];
+$("ck").innerHTML=CK.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join("");
+const F="https://drive.google.com/drive/folders/";
+const MG=[["영상 완성본","법화경·육조단경·선재동자 — html 한 장 = 한 장면 → mp4","1qGR7RJA-QZPS4GxH_sVZaKHQ_Pzs7hH_"],["소리","종·풍경·트라이앵글·유기 그릇·죽비·바람","1nEMrMXiBiI_vH79M_cE4rHGY2XJFtIDB"],["음성 안내","좌선 안내 원고와 남성 저음 배경, 영어본","1K-qbYWlJByH6c8C5qqHpm--_ZWUiPC00"],["한글 이름·글씨체","극중 이름·썸네일 글자","1OeP5YGB51g-6L79Y1bSCa4YExS13ksdU"],["제작 도구","html→mp4, TTS, 종소리 합성, md→Word·PDF","1e6EtAh5tmGPqHL8BCMHS_saxjJoqGowr"],["평화마음빌리지 틀","YouthCenter_3.0 — 기억·팩트·성찰·공개·페이지·사진","1sZqVoaJwziA9thX6Z0RYuYwc9-Y8F3wg"],["여우비마을","Liberty_USIS_Village — 운영체계, 뉴스룸 콘솔, 사진·필름","1Bx9CGmm4DEZaKUXistK2Lh5_ImB8bqRD",1],["함께 보는 판","collab_board — 협업 대시보드","11yuHf44150E1CtqStzYTd5WMGN1pWEgj",1]];
+$("mg").innerHTML=MG.map(m=>`<article class="m${m[3]?" y":""}"><h3>${m[0]}</h3><p>${m[1]}</p><a href="${F+m[2]}" target="_blank" rel="noopener">폴더 열기</a></article>`).join("");
+}
+</script>
+</body>
+</html>
